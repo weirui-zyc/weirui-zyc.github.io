@@ -1,9 +1,30 @@
-TP NP TN FN
+TP FP TN FN
 -第 1 个字母 True / False = 模型这次判断的对错
 -第 2 个字母 Positive / Negative = 模型声称它是什么（P = 攻击，N = 良性）
-在本项目中准确率是不可信的，因为如果模型全部判断为良性或者恶性的话会导致准确率仍然有90%+ 因此需要判断良性召回和恶意召回
-良性召回是：TN/TN+FP 正确良性/（正确良性+错误攻击） 恶性召回是：TP/FN+TP 正确攻击/（正确攻击+错误良性）
-良性精准率：TN/FN+TN 正确良性/（错误良性+正确良性） 攻击精准率：TP/(TP+FP)正确攻击/正确攻击+错误攻击
+在本项目中准确率是不可信的，因为如果模型全部判断为恶性的话会导致准确率仍然有90%+ 因此需要判断良性召回和恶意召回
+召回率 R 回答：真的攻击，你抓全了吗？（良性--正确的良性 错误的攻击）
+良性召回是：TN/（TN+FP） 正确良性/（正确良性+错误攻击） 恶性召回是：TP/（FN+TP） 正确攻击/（正确攻击+错误良性）
+精确率 P 回答：你报的警，有多少是真的？
+良性精准率：TN/（FN+TN） 正确良性/（错误良性+正确良性） 攻击精准率：TP/(TP+FP)正确攻击/正确攻击+错误攻击
+准确率 = (TN+TP)/ 总数
 BA  Balanced Accuracy =（良性召回+恶性召回）/2
 F1  调和平均：2*PR/（P+R）P是精准率 R是召回率
 Macro-F1 是（F1 benign +F1 attack ）/2
+阈值下降 （由0.8569下降到0.5）问攻击的召回率和精度怎么变化？阈值下降会导致攻击的变多 良性的变少 攻击召回率：TP/(TP+FN) 攻击精准率：TP/(TP+FP) 所以召回率增加 精准率下降（分子分母都变大 但是坟墓变大的更多）
+
+predictions = (probabilities[:, 1] >= threshold).astype(np.int64)   # 画线：概率→预测标签
+true_negative  = int(np.sum((labels == 0) & (predictions == 0)))    # TN
+false_positive = int(np.sum((labels == 0) & (predictions == 1)))    # FP 误报
+false_negative = int(np.sum((labels == 1) & (predictions == 0)))    # FN 漏报
+true_positive  = int(np.sum((labels == 1) & (predictions == 1)))    # TP
+benign_precision = safe_divide(true_negative, true_negative + false_negative)  # TN/(TN+FN)
+benign_recall    = safe_divide(true_negative, true_negative + false_positive)  # TN/(TN+FP)
+benign_f1        = safe_divide(2*benign_precision*benign_recall, benign_precision+benign_recall)
+attack_precision = safe_divide(true_positive, true_positive + false_positive) # TP/(TP+FP)
+attack_recall    = safe_divide(true_positive, true_positive + false_negative) # TP/(TP+FN)
+attack_f1        = safe_divide(2*attack_precision*attack_recall, attack_precision+attack_recall)
+15行：
+probabilities[:, 1]：取第 1 列（攻击概率）。:表示所有行，,1 表示第 1 列 → 得到 79924 个攻击概率。##这个第一列不是第一列，是下表是1的第二列。为什么这一列一定是攻击概率 因为规定了0为良性 1为恶性 
+>= threshold：逐条比较，得到一个 79924 长的 True/False 数组（概率够高 = True）。
+.astype(np.int64)：把 True→1、False→0 → 得到预测标签数组 predictions。
+
