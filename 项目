@@ -1,0 +1,3 @@
+TP NP TN FN
+-第 1 个字母 True / False = 模型这次判断的对错
+-第 2 个字母 Positive / Negative = 模型声称它是什么（P = 攻击，N = 良性）
