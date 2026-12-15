@@ -39,5 +39,6 @@ probabilities[:, 1]：取第 1 列（攻击概率）。:表示所有行，,1 表
             参数	  出厂初值	    训练	  本包
          Linear W、b	随机	    逐渐改	加载后固定
        LayerNorm γ、β	固定 1 / 0	逐渐改	加载后固定 
-            {SiLU 就是一个激活函数，SiLU(x)=sigmoid(x)*x  sigmoid(x)=1/1+e^{-x} }
-··           对比一下softmax sigmoid Silu ReLU三个激活函数 sigmoid = 逐元素压到 0~1 的开关；SiLU = 逐元素、带负谷的非线性激活；softmax = 整行归一、和为 1 的多分类概率。ReLU(x) = max(0, x)}
+            {SiLU 就是一个激活函数，SiLU(x)=sigmoid(x)*x  sigmoid(x)=1/1+e^{-x} SiLU函数主要是非线性的函数，他的有点有平滑for example： x 很大正 → sigmoid≈1 → 开关全开 → 输出≈x（原样过）；x 很绝对值很大的负 → sigmoid≈0 → 开关几乎关 → 输出≈0 但留一点负（浅谷）；x≈0 → sigmoid≈0.5 → 半开 → 输出≈x/2}
+            对比一下softmax sigmoid Silu ReLU三个激活函数 sigmoid = 逐元素压到 0~1 的开关；SiLU = 逐元素、带负谷的非线性激活；softmax = 整行归一、和为 1 的多分类概率。ReLU(x) = max(0, x) 相比于RelU SiLU存在负区不死，因为RelU负数区域求导后均为0，而SiLU则在负数可以取值}
+           {交叉分支cross_blocks ×2（LowRankCrossBlock） }  
