@@ -39,3 +39,5 @@ probabilities[:, 1]：取第 1 列（攻击概率）。:表示所有行，,1 表
             参数	  出厂初值	    训练	  本包
          Linear W、b	随机	    逐渐改	加载后固定
        LayerNorm γ、β	固定 1 / 0	逐渐改	加载后固定 
+            {SiLU 就是一个激活函数，SiLU(x)=sigmoid(x)*x  sigmoid(x)=1/1+e^{-x} }
+··           对比一下softmax sigmoid Silu ReLU三个激活函数 sigmoid = 逐元素压到 0~1 的开关；SiLU = 逐元素、带负谷的非线性激活；softmax = 整行归一、和为 1 的多分类概率。ReLU(x) = max(0, x)}
