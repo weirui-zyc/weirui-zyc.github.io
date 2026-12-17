@@ -52,3 +52,15 @@ probabilities[:, 1]：取第 1 列（攻击概率）。:表示所有行，,1 表
             { 投影输出的 96 维数据 x0 同时进入 A 和 B（并行，B 不吃 A 的输出）。x0 进入 B 后先经 LayerNorm 标准化：用当前 x 的均值 / 方差把数据变 0/1，再乘加固定加载的 γ、β（γ、β 不会变回 1；w/b 是 Linear 的、γ/β 是 LayerNorm 的）。然后通过 linear1 加权求和换维（不标准化）从 96 扩到 192，即 (1,96)×(96,192)=(1,192)；接着 SiLU 做非线性；再 dropout（只随机置 0、不降维，推理时关闭）；然后 linear2 降维192→96，即 (1,192)×(192,96)=(1,96)；最后加回原值 x0（残差），输出 (1,96)。}
                 { dropout = 随机把部分位置的值置 0（位置 / 维度数保留），不是删维度}
          {gate 输出 (1,96)：96 个 0~1 的权重，决定 “每一维听 A 多还是听 B 多”，用来融合出 fused。它不是良性 / 攻击的分数。head = 把 96 维表示 “总结成 2 个类别分数”。结构三步：LayerNorm (96) → Dropout (推理关) → Linear (96→2)。这个就是：gate是用来计算96维每一个维度的权重，然后把96个特征压缩为两个logits} 
+
+
+mcc_denominator = math.sqrt(
+    (true_positive + false_positive)
+     (true_positive + false_negative)
+     (true_negative + false_positive)
+     (true_negative + false_negative)
+ )
+mcc = safe_divide(
+     true_positive * true_negative - false_positive * false_negative,
+    mcc_denominator,
+)
