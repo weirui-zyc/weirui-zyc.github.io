@@ -54,13 +54,18 @@ probabilities[:, 1]：取第 1 列（攻击概率）。:表示所有行，,1 表
          {gate 输出 (1,96)：96 个 0~1 的权重，决定 “每一维听 A 多还是听 B 多”，用来融合出 fused。它不是良性 / 攻击的分数。head = 把 96 维表示 “总结成 2 个类别分数”。结构三步：LayerNorm (96) → Dropout (推理关) → Linear (96→2)。这个就是：gate是用来计算96维每一个维度的权重，然后把96个特征压缩为两个logits} 
 
 
-mcc_denominator = math.sqrt(
-    (true_positive + false_positive)
-     (true_positive + false_negative)
-     (true_negative + false_positive)
-     (true_negative + false_negative)
+mcc_denominator = math.sqrt( 这个得到的是开平方根 
+     (true_positive + false_positive)这个是被判定为攻击的
+     (true_positive + false_negative)真实的攻击的数量
+     (true_negative + false_positive)真实的良性数量
+     (true_negative + false_negative)被判定为良性的数量
  )
 mcc = safe_divide(
      true_positive * true_negative - false_positive * false_negative,
     mcc_denominator,
 )
+模型确实有判别力，不只是因为数据不平衡而显得准
+
+
+
+
