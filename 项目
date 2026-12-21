@@ -73,9 +73,9 @@ metrics: dict[str, Any] = { 所以这行代码就是：metrics（变量名） �
     "rows": int(labels.size),rows是键 后面的int（label.size）主要是后面的label.size这个是相当于一个属性 这个表示的是标签的数量 79924条
     "elapsed_seconds": elapsed_seconds, 这个是耗时时长
     "throughput_rows_per_second": safe_divide(labels.size, elapsed_seconds), 每秒处理多少条数据（吞吐量）； 每秒处理多少条数据/耗时
-    "accuracy": float(np.mean(predictions == labels)),
-        "balanced_accuracy": (benign_recall + attack_recall) / 2,
-        "macro_f1": (benign_f1 + attack_f1) / 2,
+    "accuracy": float(np.mean(predictions == labels)),predictions == labels产生的是 rue/False 布尔数组，不是显式的 1/0；但 np.mean求平均时把 True 当 1、False 当 0，所以效果就是你说的 “一致 = 1、不一致 = 0 再求平均”。
+        "balanced_accuracy": (benign_recall + attack_recall) / 2, （良性召回+恶行召回）/2
+        "macro_f1": (benign_f1 + attack_f1) / 2, F1=2*召回*精准/（召回＋精准）
         "mcc": mcc,
         "benign": {
             "precision": benign_precision,
