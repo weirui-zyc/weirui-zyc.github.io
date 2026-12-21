@@ -83,4 +83,13 @@ metrics: dict[str, Any] = { 所以这行代码就是：metrics（变量名） �
             "f1": benign_f1,
         },
 
+        "confusion_matrix": { 就是matrix里面的一个matrix 然后这个所指的就是用tn fp fn tp代指TN FP FN TP
+            "tn": true_negative,
+            "fp": false_positive,
+            "fn": false_negative,
+            "tp": true_positive,
+        },
+    }
+
+    
 
