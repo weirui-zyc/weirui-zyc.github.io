@@ -40,7 +40,8 @@ probabilities[:, 1]：取第 1 列（攻击概率）。:表示所有行，,1 表
         {51到91--Linear(51,96) 就是加权混合：96 个输出里每个 = 51 个输入的加权和 + 偏置，把 51 维 “翻译” 到模型的工作宽度 96。后面 LayerNorm 把数值标准化防爆炸，SiLU 加非线性。得到 x0，它是两条分支共同的起点。
            {51能转化为96维度是因为linear（全连接层的特性）举例：[a,b,c]三个输入，得到两个输出：out0 = w00*a + w01*b + w02*c + b0  out1 = w10*a + w11*b + w12*c + b1  这里面的b就是偏置 b和w本实验都是固定的}
                {为什么本实验固定b和w 因为不是训练模型 是训练好的模型然后进行检验。 }
-           { linear是类似于维度的升，layernorm  y=[γ*(x-μ)]/根号下（σ的平方-ε）μ、σ 是这一行自己的均值和标准差，ε 是防除零的小常数，γ、β 是可学习的缩放/平移。}
+           { linear是类似于维度的升，layernorm  y={[γ*(x-μ)]/根号下（σ的平方+ε）} + β       μ、σ 是这一行自己的均值和标准差，ε 是防除零的小常数，γ、β 是可学习的缩放/平移。}
+           出生值： W 随机出生、γ 出生 1、β 出生 0（Linear 的 b 随机），全靠梯度训练变成学好的值 —— 无论哪种，训练时都是在变的；本包只是加载训好的固定值。
            {LayerNorm 的 γ、β 是可学习缩放 / 平移，训练时可变、推理时固定。Linear 不做标准化，它用 W、b 把 51 维加权求和扩成 96 维。紧接着 LayerNorm 先把这 96 个数标准化（均值 0、方差 1），再用固定的、逐维各不相同的 γ、β 对数据逐维乘加微调，让模型区别不同维度的强弱 / 工作点。}
             参数	  出厂初值	    训练	  本包
          Linear W、b	随机	    逐渐改	加载后固定
@@ -90,6 +91,28 @@ metrics: dict[str, Any] = { 所以这行代码就是：metrics（变量名） �
             "tp": true_positive,
         },
     }
+    return predictions, metrics//返回的是上文的predictions 和metrics
+
+
+def write_results_csv(
+    path: Path,这个表示的是类的名字。就是Path表示的是 path类 Path这个类的主要工作就是处理python里面的路径
+    labels: np.ndarray,这个也是定义labels 为np.ndarrary类
+    probabilities: np.ndarray,这个也是定义probabilities 为np.ndarrary类
+    predictions: np.ndarray,这个也是定义predictions 为np.ndarrary类
+) -> None://这个表示的是这个函数没有返回值，只写文件 返回 即没有return。相当于只定义函数 没有其他含义了
+    with path.open("w", newline="", encoding="utf-8-sig") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(
+            (
+                "sample_index",
+                "true_label",
+                "benign_probability",
+                "attack_probability",
+                "predicted_label",
+                "correct",
+            )
+        )
+
 
     
 
