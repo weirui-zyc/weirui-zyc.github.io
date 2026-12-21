@@ -66,9 +66,9 @@ mcc = safe_divide(
 )
 模型确实有判别力，不只是因为数据不平衡而显得准
 
-metrics: dict[str, Any] = { 所以这行代码就是：metrics（变量名） ：（用来说明是什么类型）dict（字典） str（字符型）Any（任意类型）
+metrics: dict[str, Any] = { 所以这行代码就是：metrics（变量名） ：（用来说明是什么类型）dict（字典） str（字符型）Any（任意类型）；但是dict（字典）的主要作用是存健到值的关系 str：键都是文字 any 是任意类型都可以
     "threshold": threshold,
-    "rows": int(labels.size),
+    "rows": int(labels.size),rows是键 后面的int（label.size）主要是后面的label.size这个是相当于一个属性 这个表示的是标签的数量
     "elapsed_seconds": elapsed_seconds,
     "throughput_rows_per_second": safe_divide(labels.size, elapsed_seconds),
 
