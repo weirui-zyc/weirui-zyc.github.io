@@ -134,4 +134,17 @@ for index, (label, probability, prediction) in enumerate(  ##首先这个不是�
                 )
             )
 
+def main() -> None: 定义一个没有返回值的主函数
+    args = parse_args() 这个我感觉是调用函数parse_args 然后让他输出结果 args就等于他的输出结果 而parse_args这个函数是读命令行参数 返回一个对象到args当中 其中args.device默认的是auto自动（也可以是cpu 或者gpu） args.batch.size=2048 表示的是每次塞给模型多少条数据（这个就是一次2048条数据） args.output_dir默认是：ROOT/“output”
+    if args.batch_size <= 0:如果args类里面的batch_size小于0 就会进入下面代码 如果大于0 那么就不会进入下面的代码
+        raise ValueError("--batch-size must be positive") raise这个是抛出/制造一个错误让程序立刻停下  ValueError Python 内置的错误类型：“值错误”（传进来的值不合法） "--batch-size must be positive"错误提示文字（“批大小必须是正数”）
 
+python run_test.py 这个因为arg.batch_size默认是2048 所以可以python run_test.py --batch_size 64表示的是每批次大小为64维
+但是我有一个疑问就是这个parse_args是从哪里来的？
+是前文自己定义的：
+def parse_args() -> argparse.Namespace:   # ← 第 64 行，这就是它的“出生地”  这个是定义名为 parse_args 的函数，括号空 = 不需要传参数；这个函数返回的是一个 argparse.Namespace 对象”
+    parser = argparse.ArgumentParser(...)
+    parser.add_argument("--device", ...)
+    parser.add_argument("--batch-size", type=int, default=2048)
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "output")
+    return parser.parse_args()
