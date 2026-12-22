@@ -68,7 +68,6 @@ mcc = safe_divide(
     mcc_denominator,
 )
 模型确实有判别力，不只是因为数据不平衡而显得准
-
 metrics: dict[str, Any] = { 所以这行代码就是：metrics（变量名） ：（用来说明是什么类型）dict（字典） str（字符型）Any（任意类型）；但是dict（字典）的主要作用是存健到值的关系 str：键都是文字 any 是任意类型都可以
     "threshold": threshold,
     "rows": int(labels.size),rows是键 后面的int（label.size）主要是后面的label.size这个是相当于一个属性 这个表示的是标签的数量 79924条
@@ -102,23 +101,27 @@ def write_results_csv(
 ) -> None://这个表示的是这个函数没有返回值，只写文件 返回 即没有return。相当于只定义函数 没有其他含义了
     with path.open("w", newline="", encoding="utf-8-sig") as handle:    这句话是函数里面的一个执行语句 with的作用相当于上下文开关 最常用就是开文件，用完自动关闭。然后给这个文件取名为handle 
         对于第一个w 写模式（write）：文件不存在就新建，已存在就清空重写。其他选择："r"只读、"a"追加（不清空内容 然后继续写）  ""相当于换行符让它自己控制换行，避免 Windows 下每行之间多空行  文本编码。utf-8-sig = UTF-8 带 BOM，用 Excel 打开中文不会乱码
-        writer = csv.writer(handle)
-        writer.writerow(
+        writer = csv.writer(handle) 这一句是拿上文的handle结果然后调用csv里面的writer函数 把第一步里面handle的参数传进去  意思是造一个写到这个文件里面的写入器。相当于writer是一个变量名 然后后面的是写入器
+        writer.writerow( ##将表头写入
             (
-                "sample_index",
-                "true_label",
-                "benign_probability",
-                "attack_probability",
-                "predicted_label",
-                "correct",
+                "sample_index", 样本编号 
+                "true_label",真实标签
+                "benign_probability", 良性百分比
+                "attack_probability",恶行百分比
+                "predicted_label",预测标签
+                "correct",正确的
             )
         )
 第一句话：with path.open()这一句讲解：
 函数里：
 with path.open("w", encoding="utf-8-sig") as handle:
-    ...
 调用时 path 被赋成 Path("C:/.../output/student_results.csv")
 所以这句实际等价于：
 with Path("C:/.../output/student_results.csv").open("w", encoding="utf-8-sig") as handle:
+
+
+for index, (label, probability, prediction) in enumerate(
+            zip(labels, probabilities, predictions, strict=True)
+        ):
     
 
