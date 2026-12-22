@@ -100,7 +100,8 @@ def write_results_csv(
     probabilities: np.ndarray,这个也是定义probabilities 为np.ndarrary类
     predictions: np.ndarray,这个也是定义predictions 为np.ndarrary类
 ) -> None://这个表示的是这个函数没有返回值，只写文件 返回 即没有return。相当于只定义函数 没有其他含义了
-    with path.open("w", newline="", encoding="utf-8-sig") as handle:    这句话是函数里面的一个执行语句 with的作用相当于上下文开关 最常用就是开文件，用完自动关闭
+    with path.open("w", newline="", encoding="utf-8-sig") as handle:    这句话是函数里面的一个执行语句 with的作用相当于上下文开关 最常用就是开文件，用完自动关闭。然后给这个文件取名为handle 
+        对于第一个w 写模式（write）：文件不存在就新建，已存在就清空重写。其他选择："r"只读、"a"追加（不清空内容 然后继续写）  ""相当于换行符让它自己控制换行，避免 Windows 下每行之间多空行  文本编码。utf-8-sig = UTF-8 带 BOM，用 Excel 打开中文不会乱码
         writer = csv.writer(handle)
         writer.writerow(
             (
@@ -112,7 +113,12 @@ def write_results_csv(
                 "correct",
             )
         )
-
-
+第一句话：with path.open()这一句讲解：
+函数里：
+with path.open("w", encoding="utf-8-sig") as handle:
+    ...
+调用时 path 被赋成 Path("C:/.../output/student_results.csv")
+所以这句实际等价于：
+with Path("C:/.../output/student_results.csv").open("w", encoding="utf-8-sig") as handle:
     
 
