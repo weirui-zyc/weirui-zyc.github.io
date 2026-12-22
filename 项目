@@ -120,8 +120,18 @@ with path.open("w", encoding="utf-8-sig") as handle:
 with Path("C:/.../output/student_results.csv").open("w", encoding="utf-8-sig") as handle:
 
 
-for index, (label, probability, prediction) in enumerate(
-            zip(labels, probabilities, predictions, strict=True)
-        ):
-    
+for index, (label, probability, prediction) in enumerate(  ##首先这个不是先循环序号 再填进enumerate 而是zip和enumerate是先配好的，用for循环一步一步拆出来。
+            zip(labels, probabilities, predictions, strict=True)  ##首先就是zip这三个要配对 而最后一个strict不参与配对 所以也就是说labels对接label probabilities对应probability predictions对应prediction
+        ): 
+                writer.writerow( 这几个数据对应着的是上文的writer.writerow里面的数据
+                (
+                    index, 这个就是enumerate给的编号
+                    int(label), 这个的结果就是写出0或者1
+                    f"{float(probability[0]):.9g}", 良性概率9位
+                    f"{float(probability[1]):.9g}", 恶行概率9位
+                    int(prediction), 这个也是结果也是0或者1
+                    int(prediction == label), 对了就写1 错了就写0
+                )
+            )
+
 
