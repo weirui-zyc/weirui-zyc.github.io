@@ -142,9 +142,12 @@ def main() -> None: 定义一个没有返回值的主函数
 python run_test.py 这个因为arg.batch_size默认是2048 所以可以python run_test.py --batch_size 64表示的是每批次大小为64维
 但是我有一个疑问就是这个parse_args是从哪里来的？
 是前文自己定义的：
-def parse_args() -> argparse.Namespace:   # ← 第 64 行，这就是它的“出生地”  这个是定义名为 parse_args 的函数，括号空 = 不需要传参数；这个函数返回的是一个 argparse.Namespace 对象”
-    parser = argparse.ArgumentParser(...)
-    parser.add_argument("--device", ...)
+def parse_args() -> argparse.Namespace:   # ← 第 64 行，这就是它的“出生地”  这个是定义名为 parse_args 的函数，括号空 = 不需要传参数；这个函数返回的是一个 Namespace 对象” （如果返回的不是Namespace对象的话，其实对于本条来说的话不会有什么影响 但是后面会有args = parse_args() ；args.device   # 点出属性； args.batch_size ；args.output_dir 这几行代码会因为输出的不是Namespace对象而报错）
+`->` 就是**说明这个函数返回什么类型的值**（返回值类型注解）：
+    parser = argparse.ArgumentParser(description="Run the frozen PyTorch student and teacher on the held-out test set.") 首先parser是一个变量 然后后面的argparse是python标准库里面的（工具箱） ArgumentParser是一个类  ArgumentParser（）是创建一个类的实体 也就是命令行解析器
+    这一行主要是使用argparse工具箱里面的arguementparser文字解析器 然后如果使用者再命令行里写了--help 那么argparse就会帮助把这句话输出
+    parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto", help="auto uses CUDA when the container can access a compatible NVIDIA GPU",) 
     parser.add_argument("--batch-size", type=int, default=2048)
     parser.add_argument("--output-dir", type=Path, default=ROOT / "output")
+    这三段代码我有的疑问是add_arguement这个函数是从哪里来的 结果告诉我是argparse标准库里面自带的 没招了
     return parser.parse_args()
