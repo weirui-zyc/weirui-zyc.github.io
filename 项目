@@ -156,11 +156,12 @@ def parse_args() -> argparse.Namespace:   # ← 第 64 行，这就是它的“�
 
     student_probabilities, student_seconds = infer_probabilities( ##这里是调用infer_probabilities 这个函数，把测试数据分批喂给学生模型student 算出两条数据哪一个是学生的概率数组 一个是学生的耗时
         student,
-        lambda num, cat: torch.softmax(student(num, cat), dim=1),
+        lambda num, cat: torch.softmax(student(num, cat), dim=1),  这个里面是student模型计算logits 然后又softmax计算概率
         x_num,
         x_cat,
         batch_size=args.batch_size,
         device=device,
         model_name="student",
     )
+   首先这一部分的作用是把数据按照默认的batch_size分不同块（每块2048条数据）搬到cpu或者cuda上，然后计算并且得到结果。
     这里面能有一个不认识就是lambda 这个函数是一个“临时小函数” 他的格式是：lambda 参数：返回值
