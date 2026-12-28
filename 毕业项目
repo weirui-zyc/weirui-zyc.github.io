@@ -18,3 +18,7 @@ BA:一句话记：**BA = 给教师软标签里的少数类 “加点存在感”
 最终 \(q_i(T)\) 就是这条流量的 “教师软标签”—— 一个两维概率，比如 \((0.37,\ 0.63)\)，意思是 “32 个老师平均认为：37% 良性、63% 攻击”。学生模型学习时，就是去对齐这个软标签（以及真标签），而不只是学硬邦邦的 0/1。
 
 LC门控：
+\(D_i=\frac{H(\bar p_i)-\frac1K\sum_{k=1}^{K}H(p_{i,k})}{\log 2}\)
+\(m_i=\max\!\left(2\,\bar p_{i,y_i}-1,\ 0\right)\)
+\(g_i=\operatorname{clip}\!\left((1-D_i)\,m_i,\ 0,\ 1\right)\)
+\(\mathcal L=\mathcal L_{CE}+\lambda T^{2}\cdot\frac1B\sum_{i=1}^{B} g_i\cdot \operatorname{KL}\!\left(q_i(T)\,\Vert\,\operatorname{softmax}(s_i/T)\right)\)
